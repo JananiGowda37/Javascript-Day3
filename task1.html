@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+        <button id="btn1">Button 1</button>
+        <button id="btn2">Button 2</button>
+        <h2>No.of count increased:<span id="count1"></span><br>No.of count decreased:<span id="count2"></span></h2>
+    <script>
+        let count1=0;
+        document.getElementById("btn1").addEventListener("click",function()
+        {
+            count1++;
+            document.getElementById("count1").innerHTML=count1;
+        })
+        </script>
+        <script>
+        let count2=0;
+        document.getElementById("btn2").addEventListener("click",function()
+        {
+            count2--;
+            document.getElementById("count2").innerHTML=count2;
+        })
+    </script>
+    <!------creating a dropdown with light/dark options------->
+    <select id="s1">
+        <option>Light</option>
+        <option>Dark</option>
+    </select>
+    <script>
+        let list=document.getElementById("s1");
+        list.addEventListener("change",function(){
+            let list=this.value;
+            if(list==='Light'){
+                document.body.style.backgroundColor='white';
+            }
+            else{
+                document.body.style.backgroundColor='black';
+            }
+        })
+    </script>
+    <br>
+    <br>
+
+    <!--------creating form with email input --------->
+    <form id="myform">
+        <label>Email:</label>
+        <input type="email" id="email">
+        <button type="submit">Submit</button>
+        <p id="text"></p>
+    </form>
+    <script>
+        document.getElementById("myform").addEventListener("submit",function(e){
+            e.preventDefault();
+            let mail=document.getElementById("email").value;
+            if(mail===""){
+                document.getElementById('text').innerHTML="email required";
+            }
+            else{
+               document.getElementById('text').innerHTML="email saved";
+            }
+        })
+    </script>
+    <!-----------create an input box---->
+    <input type="text" id="text1">
+    <p>Characters:<span id="count3"></span></p>
+    <script>
+        document.getElementById("text1").addEventListener("keyup",function(){
+            count3=0;
+            let input=document.getElementById("text1").value;
+            count3=input.length;
+            document.getElementById('count3').innerHTML=count3;
+        })
+    </script>
+    <!------create a text-->
+    <p id="para">This is a paragraph</p>
+    <script>
+        let para1=document.getElementById("para");
+        para1.addEventListener("mouseover",function(){
+            para1.style.color='green';
+        })
+        para1.addEventListener("mouseout",function(){
+            para1.style.color='black';
+        })
+    </script>
+
+</body>
+</html>
